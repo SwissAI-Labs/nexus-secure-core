@@ -39,6 +39,30 @@ Le projet vise à démontrer le confinement, la continuité opérationnelle et l
 
 Les essais ont notamment couvert Landlock, seccomp, cgroup v2, l'arrêt des descendants, le refus d'anciennes autorisations et la continuité d'une cellule indépendante. Une faiblesse de mémoire partagée System V a été identifiée et corrigée, puis soumise à des tests de non-régression.
 
+#### Capacités vérifiées dans les scénarios testés
+
+| Domaine | Résultat observé |
+|---|---|
+| Exécution native Linux ARM64 | Compilation Rust hors ligne et exécution des cellules Python réussies |
+| Médiation et autorisations | Refus des autorisations expirées ou révoquées, des empreintes incorrectes et des résultats non conformes |
+| Isolation Landlock et seccomp | Opérations interdites bloquées ; restrictions héritées par les processus enfants |
+| Démarrage sécurisé | Profil signé incorrect ou confirmation des protections absente : exécution refusée |
+| Révocation cgroup v2 | Arrêt de la cellule et de ses descendants, y compris lorsque le processus principal a déjà disparu |
+| Continuité opérationnelle | Une cellule indépendante reste active pendant la révocation de la cellule ciblée |
+| Reprise contrôlée | Redémarrage depuis un état approuvé dans les scénarios testés |
+| Mémoire partagée | Accès System V résiduel identifié puis bloqué dans le profil testé ; nouvelle cellule incapable de rattacher l'ancien segment |
+
+Les essais de mémoire partagée POSIX, memfd et mmap apportent également des éléments préliminaires ; ils ne démontrent pas une couverture exhaustive de tous les canaux de communication ou de persistance.
+
+#### Évolution des mesures
+
+| Mesure médiane | Avant correction | Après correction |
+|---|---:|---:|
+| Révocation complète | 12,330 ms | 7,384 ms |
+| Arrêt du cgroup | 2,379 ms | 2,421 ms |
+
+Huit paires de mesures dans la même VM. Aucune dégradation notable observée sur cet échantillon ; la baisse de latence globale ne peut pas être attribuée à la correction seule. Les résultats sont rapportés par le projet et restent à reproduire indépendamment.
+
 Mesures préliminaires rapportées par le projet, sur une VM Ubuntu ARM64 et un petit échantillon (huit mesures après correction). Elles ne constituent ni un audit indépendant, ni une certification, ni un benchmark industriel. La latence IPC, la consommation de ressources et la résistance sous charge restent à évaluer.
 
 À plus long terme, la recherche explorera une chambre de régénération sécurisée, une réserve de modèles de cellules vérifiés et un confinement préventif sélectif. Ces concepts ne sont pas implémentés ni validés et ne modifient pas le périmètre V0.
