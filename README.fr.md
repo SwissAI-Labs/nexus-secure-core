@@ -8,7 +8,7 @@
 
 Nexus Secure Core est un projet suisse de recherche et de développement visant à concevoir un socle réutilisable pour des logiciels cyber-résilients. Son objectif est de limiter la propagation d'une compromission, de préserver les fonctions saines indépendantes et de restaurer un état de confiance vérifié.
 
-**État du projet :** architecture définie — revue préliminaire et développement du premier prototype prévus. La sécurité et les performances restent à valider expérimentalement.
+**État du projet :** prototype V0 en cours de validation expérimentale sous Linux ARM64 virtualisé. Premiers résultats fonctionnels obtenus ; validation indépendante et industrielle à venir.
 
 ### Sécurité native
 
@@ -28,6 +28,20 @@ L'architecture privilégie les restrictions natives Linux, les traitements locau
 ### Recherche et validation
 
 Le projet vise à démontrer le confinement, la continuité opérationnelle et la reprise vérifiée par des tests reproductibles sur une infrastructure Linux dédiée. Des protections Linux natives équivalentes serviront de référence comparative. La sécurité, le fonctionnement et la stabilité précèdent l'optimisation.
+
+### Premiers résultats expérimentaux — 10 décembre 2026
+
+| Indicateur | Résultat préliminaire |
+|---|---:|
+| Tests et témoins réussis | 119 (92 Rust/Cargo, 25 Python, 2 témoins noyau) |
+| Révocation complète, médiane | 7,384 ms |
+| Arrêt du cgroup, médiane | 2,421 ms |
+
+Les essais ont notamment couvert Landlock, seccomp, cgroup v2, l'arrêt des descendants, le refus d'anciennes autorisations et la continuité d'une cellule indépendante. Une faiblesse de mémoire partagée System V a été identifiée et corrigée, puis soumise à des tests de non-régression.
+
+Mesures préliminaires rapportées par le projet, sur une VM Ubuntu ARM64 et un petit échantillon (huit mesures après correction). Elles ne constituent ni un audit indépendant, ni une certification, ni un benchmark industriel. La latence IPC, la consommation de ressources et la résistance sous charge restent à évaluer.
+
+À plus long terme, la recherche explorera une chambre de régénération sécurisée, une réserve de modèles de cellules vérifiés et un confinement préventif sélectif. Ces concepts ne sont pas implémentés ni validés et ne modifient pas le périmètre V0.
 
 ### Feuille de route
 
