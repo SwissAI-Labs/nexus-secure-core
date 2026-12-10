@@ -39,6 +39,30 @@ The project aims to demonstrate containment, operational continuity and verified
 
 Testing covered Landlock, seccomp, cgroup v2, descendant termination, rejection of old authorizations and continuity of an independent cell. A System V shared-memory weakness was identified, corrected and subjected to regression testing.
 
+#### Capabilities verified in the tested scenarios
+
+| Area | Observed result |
+|---|---|
+| Native ARM64 Linux execution | Successful offline Rust compilation and Python cell execution |
+| Mediation and authorization | Expired or revoked authorizations, incorrect fingerprints and invalid results rejected |
+| Landlock and seccomp isolation | Prohibited operations blocked; restrictions inherited by child processes |
+| Secure startup | Execution refused when the signed profile is incorrect or protection confirmation is missing |
+| cgroup v2 revocation | Cell and descendants terminated, including when the main process has already exited |
+| Operational continuity | An independent cell remains active during targeted cell revocation |
+| Controlled recovery | Restart from an approved state in the tested scenarios |
+| Shared memory | Residual System V access identified and blocked in the tested profile; replacement cell unable to attach to the old segment |
+
+POSIX shared memory, memfd and mmap tests also provide preliminary evidence, but do not establish exhaustive coverage of communication or persistence channels.
+
+#### Measurement evolution
+
+| Median measurement | Before correction | After correction |
+|---|---:|---:|
+| Complete revocation | 12.330 ms | 7.384 ms |
+| Cgroup termination | 2.379 ms | 2.421 ms |
+
+Eight paired measurements on the same VM. No notable degradation was observed in this sample; the overall latency reduction cannot be attributed to the correction alone. These are project-reported results pending independent reproduction.
+
 These preliminary project-reported measurements were obtained on an Ubuntu ARM64 VM with a small sample (eight post-correction measurements). They are not an independent audit, certification or industrial benchmark. IPC latency, resource consumption and resistance under load remain to be evaluated.
 
 Longer-term research will explore a secure regeneration chamber, a reserve of verified cell templates and selective preventive containment. These concepts are neither implemented nor validated and do not expand the V0 scope.
