@@ -12,6 +12,8 @@ Nexus Secure Core is a Swiss research and development project exploring a reusab
 
 **Project status:** V0 prototype undergoing experimental validation on virtualized ARM64 Linux. Initial functional results obtained; independent and industrial validation remain pending.
 
+[Experimental results](#experimental-results--update-as-of-11-december-2026) · [Architecture](#security-by-design) · [Roadmap](#roadmap) · [Documentation](#documentation)
+
 ### Security by design
 
 Nexus Cellular Architecture (NCA) explores software built from compartmentalized components, with explicitly bounded responsibilities and permissions. Nexus Secure Core is the reusable security foundation; Nexus IA is its first intended industrial application.
@@ -31,7 +33,34 @@ The architecture prioritizes native Linux enforcement, local processing, minimal
 
 The project aims to demonstrate containment, operational continuity and verified recovery through reproducible tests on dedicated Linux infrastructure. Equivalent native Linux protections will serve as a comparison baseline. Security, functionality and stability come before optimization.
 
-### Initial experimental results — 10 December 2026
+## Experimental results — update as of 11 December 2026
+
+| Metric | Reported result |
+|---|---:|
+| Passed V0 suite tests | 122 |
+| Successful V0.3 test-bench campaigns | 7/7 |
+| Scale explored | 200 configured cells |
+| Authorized communications (two 200-cell runs) | 115,711 |
+| Successful revocation and replacement cycles (same runs) | 37 |
+
+### 200-cell test runs
+
+| Metric | Standard | Variable load |
+|---|---:|---:|
+| Duration | 5 min | 5 min |
+| Authorized communications | 60,057 | 55,654 |
+| Observed throughput | 200.00 msg/s | 185.19 msg/s |
+| Median IPC A latency | 1.709 ms | 1.714 ms |
+| Client latency p99, including waiting | 1.13 s | 2.06 s |
+| Revocations / replacements | 19 | 18 |
+| Post-revocation / replay rejections | 19 / 19 | 18 / 18 |
+| Reported anomalies / residual tasks | 0 / 0 | 0 / 0 |
+
+Short campaigns also explored staggered service and degraded CPU conditions at 10 cells. V0 suite tests and test-bench campaigns are distinct categories and must not be added together.
+
+> **Scope of evidence:** internal tests on an Ubuntu ARM64 VM with uncontrolled host load. IPC and client latencies measure different scopes. These results are not an independent audit, certification or proof of maximum capacity. Longer endurance runs, scaling and independent validation require further investigation.
+
+### Initial baseline — 10 December 2026
 
 | Metric | Preliminary result |
 |---|---:|
@@ -65,7 +94,7 @@ POSIX shared memory, memfd and mmap tests also provide preliminary evidence, but
 
 Eight paired measurements on the same VM. No notable degradation was observed in this sample; the overall latency reduction cannot be attributed to the correction alone. These are project-reported results pending independent reproduction.
 
-These preliminary project-reported measurements were obtained on an Ubuntu ARM64 VM with a small sample (eight post-correction measurements). They are not an independent audit, certification or industrial benchmark. IPC latency, resource consumption and resistance under load remain to be evaluated.
+These preliminary project-reported measurements were obtained on an Ubuntu ARM64 VM with a small sample (eight post-correction measurements). They are not an independent audit, certification or industrial benchmark. Initial IPC and load tests are reported above; more extensive qualification remains pending.
 
 Longer-term research will explore a secure regeneration chamber, a reserve of verified cell templates and selective preventive containment. These concepts are neither implemented nor validated and do not expand the V0 scope.
 
