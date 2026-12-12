@@ -1,8 +1,10 @@
+<p align="center"><img src="nexus-logo.svg" width="130" alt="Nexus Secure Core logo" /></p>
+
 <h1 align="center">Nexus Secure Core</h1>
 
-**Designed to resist. Engineered to survive.**
+<p align="center"><strong>Designed to resist. Engineered to survive.</strong><br />Maximum Resilience. Minimum Complexity.</p>
 
-*Maximum Resilience. Minimum Complexity.*
+<p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
 
 [English](README.md)
 
