@@ -6,9 +6,13 @@
 
 <p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
 
-[Français](README.fr.md) · [Validated behavior](#validated-behavior) · [Results and charts](#results-and-charts) · [White paper](docs/WHITE_PAPER_EN.md)
+Nexus Secure Core is a Swiss project developing a reusable security foundation for applications. Its goal is to contain a failure or intrusion within the affected part of an application so that its other functions can keep working.
 
-Nexus Secure Core is a Swiss software resilience research project. The prototype aims to contain incidents, maintain independent functions, and restore service to a verified state. **Experimental prototype.** Results as of 13 December 2026 · internal tests on an Ubuntu ARM64 VM.
+Imagine an industrial application whose document import feature starts behaving suspiciously. The goal is to suspend that feature and revoke its access while the other tasks continue. The isolated feature can then return to service once its state has been verified.
+
+**Project status** — research and development prototype. The results below summarize tests run on an Ubuntu ARM64 virtual machine as of 13 December 2026.
+
+[Français](README.fr.md) · [Validated behavior](#validated-behavior) · [Results and charts](#results-and-charts) · [White paper](docs/WHITE_PAPER_EN.md)
 
 | 200 D1 cells tested | 200 verified reads/s | 2 power-off scenarios validated |
 | :---: | :---: | :---: |
