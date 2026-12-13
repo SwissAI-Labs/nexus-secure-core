@@ -1,23 +1,60 @@
 # Nexus Secure Core — white paper summary
 
-[Français](WHITE_PAPER_FR.md) · [Project overview](../README.md)
+[Français](WHITE_PAPER_FR.md) · [Validation results and charts](../README.md)
 
-Nexus Secure Core is a Swiss software resilience research project. The prototype aims to limit the spread of incidents, keep independent functions available, and recover from a verified state.
+Nexus Secure Core is a Swiss software resilience research project. The prototype aims to contain incidents, maintain independent functions, and restore service to a verified state.
 
-## Observed results as of 13 December 2026
+## How results are established
 
-| Internal test | Observed result |
+The tests assess observable behavior. An expected denial, continuity of a healthy domain, and a verified result after recovery are separate criteria.
+
+Power-off scenarios compare the recorded state before and after reboot, then verify how service resumes. The clock runs from the start of the recovery sequence to readiness after the guest has booted.
+
+The load and timing runs answer separate questions. The load test measures delivered throughput at a given cell count. The instrumented witness measures individual operations at low load. Duration, workload and build profile form part of each reported result.
+
+## Validated behavior
+
+| Scenario | Observed behavior |
 | --- | --- |
-| Load test with 200 cells | Four five-minute runs, each with 60,000 verified reads within the test deadlines, or 200 reads/s. |
-| VM power-off during service | Both domains recovered. Previous authorizations remained rejected and publication replay produced no duplicate. |
-| VM power-off after confirmed revocation | The revocation was recovered byte for byte. The independent domain recovered first and continued reading after the affected domain returned. |
-| Low-load timing | Four A/B runs in a development build. Median activation was 12.6 ms across eight observations, ranging from 10.3 to 23.2 ms. |
-| Run after restarting the host PC | A and B passed. Activation took 14.9 ms for A and 8.6 ms for B. First reads took 15.8 and 7.1 ms, including request wait time. |
+| 01 · Containment and mediation | Authorized reads succeed. Out-of-scope access is rejected, and the independent workload continues. |
+| 02 · Targeted revocation | A previously open channel rejects the old authorization after revocation. The independent domain continues to respond. |
+| 03 · Replacement | A new instance resumes service under valid authorization. The previous instance is retired and the independent domain continues to deliver verified reads. |
+| 04 · Application state recovery | An approved recovery restores the expected application state. The tested stale copies and inconsistent references are rejected. |
+| 05 · Supervisor loss | Old admissions remain rejected. Both domains recover under fresh authorization and replay leaves the confirmed publication unchanged. |
+| Interrupted publication write | The incomplete journal is rejected and preserved. Recovery from the approved state publishes the result once and replay leaves it unchanged. |
+| Interrupted revocation | In a test process interruption, partial state keeps the domain closed. After durable revocation, old access remains rejected and fresh authorization allows recovery. |
+| Service readiness | Readiness follows the first verified read. Rejected states remain closed in the scenarios exercised. |
+| VM power-off during service | Both domains recover. Old admissions remain rejected and publication replay produces no duplicate. |
+| VM power-off after confirmed revocation | The revocation is recovered byte for byte before reconciliation. The independent domain resumes first and keeps reading after the other returns. |
+| Normal shutdown | The instrumented A/B runs passed. The final check on run four found the test process groups empty. |
 
-Across the two power-off scenarios, the observed sequence from recovery start to readiness took approximately 171 to 233 ms per domain after the guest had booted. Activation timing comes from a separate test.
+## Results and charts
+
+### Load at 200 cells
+
+All four five-minute runs completed **60,000 verified reads within the test deadlines** per run, or **200 reads/s**. Average CPU usage was **39–40% of one core**, and median memory use was about **1.12–1.13 GiB**. The chart shows the longest observed gap between confirmations of the independent domain B at a fixed offered rate. Service-start-to-acknowledgment p99 was **4.5–4.8 ms**. The p99 from the scheduled turn was **411–428 ms**.
+
+![Domain B at 200 cells](figures/quota-en.svg)
+
+### Recovery after VM power-off
+
+These durations run from the start of the recovery sequence to observed readiness, after Ubuntu has booted. They include service startup and its checks.
+
+![Service recovery after power-off](figures/recovery-en.svg)
+
+### Engine timing
+
+Across the first four low-load runs, `activate()` took **10.3–23.2 ms**, with a median of **12.6 ms** over eight observations in a development build. The fifth run, after restarting the host PC, gave **14.9 ms for A** and **8.6 ms for B**.
+
+![Engine activation](figures/activation-en.svg)
+
+| First server-side request | Observed timing |
+| --- | --- |
+| Four baseline runs | 65 µs to 3.868 ms, with seven readings below 0.6 ms |
+| Run after restarting the host PC | 15.77 ms for A · 7.12 ms for B |
+
+This timing includes both waiting for the first request and serving it. The post-restart run provides one comparison point.
 
 ## Scope and next steps
 
-These are internal tests on an Ubuntu ARM64 VM. Power-off during a partial write, load above 200 cells, endurance, and independent reproduction remain to be qualified. Reported throughput corresponds to the test workload.
-
-Developed in Switzerland · Amador Perez
+Maximum throughput, load above 200 cells, endurance and independent reproduction remain to be measured. VM power-off during a partial write remains to be qualified.

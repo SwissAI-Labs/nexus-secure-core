@@ -1,56 +1,63 @@
-<p align="center"><img src="nexus-logo.svg" width="130" alt="Nexus Secure Core logo" /></p>
+<p align="center"><img src="nexus-logo.svg" width="110" alt="Nexus Secure Core" /></p>
 
 <h1 align="center">Nexus Secure Core</h1>
 
-<p align="center"><strong>Designed to resist. Engineered to survive.</strong><br />Maximum Resilience. Minimum Complexity.</p>
+<p align="center"><strong>Designed to resist. Engineered to survive.</strong></p>
 
-<p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
+[Français](README.fr.md) · [Validated behavior](#validated-behavior) · [Results and charts](#results-and-charts) · [White paper](docs/WHITE_PAPER_EN.md)
 
-[Français](README.fr.md)
+Nexus Secure Core is a Swiss software resilience research project. The prototype aims to contain incidents, maintain independent functions, and restore service to a verified state. **Experimental prototype.** Results as of 13 December 2026 · internal tests on an Ubuntu ARM64 VM.
 
-Nexus Secure Core is a Swiss research and development project exploring a reusable foundation for cyber-resilient software. Its objective is to limit the propagation of a compromise, preserve independent healthy functions and restore a verified state of trust.
+| 200 D1 cells tested | 200 verified reads/s | 2 power-off scenarios validated |
+| :---: | :---: | :---: |
 
-**Project status:** V0 prototype undergoing experimental validation on virtualized ARM64 Linux. Initial functional results obtained; independent and industrial validation remain pending.
+## Validated behavior
 
-[Experimental results](#experimental-results) · [Architecture](#security-by-design) · [Roadmap](#roadmap) · [Documentation](#documentation)
+The internal R2 regression campaign covers the first five scenarios with six passing tests, zero failures and zero skipped tests. Readiness and VM power-off were separate campaigns.
 
-### Security by design
+| Scenario | Observed behavior |
+| --- | --- |
+| 01 · Containment and mediation | Authorized reads succeed. Out-of-scope access is rejected, and the independent workload continues. |
+| 02 · Targeted revocation | A previously open channel rejects the old authorization after revocation. The independent domain continues to respond. |
+| 03 · Replacement | A new instance resumes service under valid authorization. The previous instance is retired and the independent domain continues to deliver verified reads. |
+| 04 · Application state recovery | An approved recovery restores the expected application state. The tested stale copies and inconsistent references are rejected. |
+| 05 · Supervisor loss | Old admissions remain rejected. Both domains recover under fresh authorization and replay leaves the confirmed publication unchanged. |
+| Interrupted publication write | The incomplete journal is rejected and preserved. Recovery from the approved state publishes the result once and replay leaves it unchanged. |
+| Interrupted revocation | In a test process interruption, partial state keeps the domain closed. After durable revocation, old access remains rejected and fresh authorization allows recovery. |
+| Service readiness | Readiness follows the first verified read. Rejected states remain closed in the scenarios exercised. |
+| VM power-off during service | Both domains recover. Old admissions remain rejected and publication replay produces no duplicate. |
+| VM power-off after confirmed revocation | The revocation is recovered byte for byte before reconciliation. The independent domain resumes first and keeps reading after the other returns. |
+| Normal shutdown | The instrumented A/B runs passed. The final check on run four found the test process groups empty. |
 
-Nexus Cellular Architecture (NCA) explores software built from compartmentalized components, with explicitly bounded responsibilities and permissions. Nexus Secure Core is the reusable security foundation; Nexus IA is its first intended industrial application.
+## Results and charts
 
-### Research and validation
+### Load at 200 cells
 
-The project aims to demonstrate containment, operational continuity and verified recovery through reproducible tests on dedicated Linux infrastructure. Equivalent native Linux protections will serve as a comparison baseline. Security, functionality and stability come before optimization.
+All four five-minute runs completed **60,000 verified reads within the test deadlines** per run, or **200 reads/s**. Average CPU usage was **39–40% of one core**, and median memory use was about **1.12–1.13 GiB**. The chart shows the longest observed gap between confirmations of the independent domain B at a fixed offered rate. Service-start-to-acknowledgment p99 was **4.5–4.8 ms**. The p99 from the scheduled turn was **411–428 ms**.
 
-## Experimental results
+![Domain B at 200 cells](docs/figures/quota-en.svg)
 
-- **200 cells:** four five-minute runs at 200 verified reads/s, with 60,000 reads within the test deadlines per run.
-- **Two successful recovery scenarios:** VM power-off during service and after confirmed revocation.
-- **Activation:** median of 12.6 ms across eight low-load observations in a development build.
+### Recovery after VM power-off
 
-See the white paper summaries for the test scope, the run after reboot, and the remaining validation work.
+These durations run from the start of the recovery sequence to observed readiness, after Ubuntu has booted. They include service startup and its checks.
 
-### Roadmap
+![Service recovery after power-off](docs/figures/recovery-en.svg)
 
-- V0–V2: foundations and initial experimental evidence.
-- V3: targeted independent verification and consolidation.
-- V4–V5: conditional research extensions, subject to demonstrated need and benefit.
+### Engine timing
 
-These are development objectives, not completed milestones. No certification, universal protection or proven superiority is claimed.
+Across the first four low-load runs, `activate()` took **10.3–23.2 ms**, with a median of **12.6 ms** over eight observations in a development build. The fifth run, after restarting the host PC, gave **14.9 ms for A** and **8.6 ms for B**.
 
+![Engine activation](docs/figures/activation-en.svg)
 
-### Documentation
+| First server-side request | Observed timing |
+| --- | --- |
+| Four baseline runs | 65 µs to 3.868 ms, with seven readings below 0.6 ms |
+| Run after restarting the host PC | 15.77 ms for A · 7.12 ms for B |
 
-- [White Paper public — Français](docs/WHITE_PAPER_FR.md)
-- [Public White Paper — English](docs/WHITE_PAPER_EN.md)
+This timing includes both waiting for the first request and serving it. The post-restart run provides one comparison point.
 
-### Collaboration
+## Scope and next steps
 
-Critical feedback from Linux, cybersecurity and software engineering specialists is welcome. The project seeks to establish a credible experimental foundation for future collaboration, with transparent limitations and reproducible evidence.
+Maximum throughput, load above 200 cells, endurance and independent reproduction remain to be measured. VM power-off during a partial write remains to be qualified. [White paper summary](docs/WHITE_PAPER_EN.md)
 
 Developed in Switzerland · Amador Perez
-
-*AI is not my starting point. Real-world problems are.*
-
-© 2026 Amador Perez.
-

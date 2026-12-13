@@ -1,56 +1,63 @@
-<p align="center"><img src="nexus-logo.svg" width="130" alt="Nexus Secure Core logo" /></p>
+<p align="center"><img src="nexus-logo.svg" width="110" alt="Nexus Secure Core" /></p>
 
 <h1 align="center">Nexus Secure Core</h1>
 
-<p align="center"><strong>Designed to resist. Engineered to survive.</strong><br />Maximum Resilience. Minimum Complexity.</p>
+<p align="center"><strong>Designed to resist. Engineered to survive.</strong></p>
 
-<p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
+[English](README.md) · [Comportements validés](#comportements-validés) · [Résultats et graphiques](#résultats-et-graphiques) · [Livre blanc](docs/WHITE_PAPER_FR.md)
 
-[English](README.md)
+Nexus Secure Core est un projet suisse de recherche et développement sur la résilience des logiciels. Le prototype vise à contenir les effets d’un incident, préserver les fonctions indépendantes et rétablir un service dans un état vérifié. **Prototype expérimental.** Résultats au 13 décembre 2026 · essais internes en VM Ubuntu ARM64.
 
-Nexus Secure Core est un projet suisse de recherche et de développement visant à concevoir un socle réutilisable pour des logiciels cyber-résilients. Son objectif est de limiter la propagation d'une compromission, de préserver les fonctions saines indépendantes et de restaurer un état de confiance vérifié.
+| 200 cellules D1 testées | 200 lectures vérifiées/s | 2 scénarios de coupure validés |
+| :---: | :---: | :---: |
 
-**État du projet :** prototype V0 en cours de validation expérimentale sous Linux ARM64 virtualisé. Premiers résultats fonctionnels obtenus ; validation indépendante et industrielle à venir.
+## Comportements validés
 
-[Résultats expérimentaux](#résultats-expérimentaux) · [Architecture](#sécurité-native) · [Feuille de route](#feuille-de-route) · [Documentation](#documentation)
+La campagne interne de non-régression du lot R2 couvre les cinq premiers scénarios avec six tests réussis, zéro échec et zéro ignoré. Les essais de disponibilité et de coupure sont des campagnes distinctes.
 
-### Sécurité native
+| Scénario | Comportement observé |
+| --- | --- |
+| 01 · Confinement et médiation | Les lectures autorisées aboutissent. Les accès hors périmètre sont refusés et l’activité indépendante se poursuit. |
+| 02 · Révocation ciblée | Une ancienne autorisation est refusée sur un canal déjà ouvert après révocation. Le domaine indépendant continue de répondre. |
+| 03 · Remplacement | Une nouvelle instance reprend le service avec une autorisation valide. L’ancienne instance est retirée et le domaine indépendant continue de fournir des lectures vérifiées. |
+| 04 · Restauration d’état métier | Une reprise valide retrouve l’état métier attendu. Les copies obsolètes et les références incohérentes sont refusées dans les cas exercés. |
+| 05 · Perte du superviseur | Les anciennes admissions restent refusées. Les deux domaines reprennent avec de nouvelles autorisations et le rejeu d’une publication confirmée laisse le résultat inchangé. |
+| Écriture de publication interrompue | Le journal incomplet est refusé et conservé. La reprise sur l’état approuvé publie le résultat une seule fois et le rejeu laisse le résultat inchangé. |
+| Interruption de la révocation | Lors d’un arrêt du processus de test, un état partiel maintient le domaine fermé. Après une révocation durable, l’ancien accès reste refusé et une nouvelle autorisation permet de reprendre. |
+| Disponibilité du service | Le signal de disponibilité suit la première lecture vérifiée. Les états rejetés dans les cas exercés restent fermés. |
+| Coupure de la VM en service | Les deux domaines redémarrent. Les anciennes admissions restent refusées et le rejeu ne crée aucun doublon. |
+| Coupure après révocation confirmée | La révocation est retrouvée à l’identique avant la réconciliation. Le domaine indépendant reprend en premier et continue de lire après la reprise de l’autre. |
+| Arrêts normaux | Les passages instrumentés A/B ont réussi. Sur le quatrième passage, le contrôle final a constaté la vidange des groupes de processus de cet essai. |
 
-Nexus Cellular Architecture (NCA) explore une conception logicielle fondée sur des composants compartimentés, aux responsabilités et autorisations explicitement limitées. Nexus Secure Core constitue le socle de sécurité réutilisable ; Nexus IA est sa première application industrielle envisagée.
+## Résultats et graphiques
 
-### Recherche et validation
+### Charge à 200 cellules
 
-Le projet vise à démontrer le confinement, la continuité opérationnelle et la reprise vérifiée par des tests reproductibles sur une infrastructure Linux dédiée. Des protections Linux natives équivalentes serviront de référence comparative. La sécurité, le fonctionnement et la stabilité précèdent l'optimisation.
+Sur quatre passages de cinq minutes, chacun a traité **60 000 lectures vérifiées dans les délais**, soit **200 lectures/s**. L’usage moyen a été de **39 à 40 % d’un cœur** et la mémoire médiane d’environ **1,12 à 1,13 Gio**. Le graphique montre le plus grand intervalle observé entre confirmations du domaine indépendant B, à débit offert constant. Le p99 entre début de service et accusé est de **4,5 à 4,8 ms**. Depuis l’échéance du tour, il est de **411 à 428 ms**.
 
-## Résultats expérimentaux
+![Régularité de B à 200 cellules](docs/figures/quota-fr.svg)
 
-- **200 cellules** — quatre passages de cinq minutes à 200 lectures vérifiées par seconde, avec 60 000 lectures dans les délais par passage.
-- **Deux scénarios de reprise réussis** — coupure de la VM en service et après révocation confirmée.
-- **Activation** — médiane de 12,6 ms sur huit observations à faible charge en profil de développement.
+### Reprise après coupure
 
-Les synthèses précisent le périmètre des essais, le passage après redémarrage et les validations à venir.
+Les durées ci-dessous vont du début de la séquence de reprise à la disponibilité observée, après le démarrage d’Ubuntu. Elles incluent le démarrage du service et ses vérifications.
 
-### Feuille de route
+![Reprise du service après coupure](docs/figures/recovery-fr.svg)
 
-- V0–V2 : fondations et premières preuves expérimentales.
-- V3 : vérification indépendante ciblée et consolidation.
-- V4–V5 : extensions de recherche conditionnées à un besoin et à un bénéfice démontrés.
+### Chronométrage interne
 
-Ces étapes sont des objectifs, non des jalons déjà atteints. Aucune certification, protection universelle ou supériorité démontrée n'est revendiquée.
+Sur les quatre premiers passages à faible charge, `activate()` a pris **10,3 à 23,2 ms**, avec une médiane de **12,6 ms** sur huit observations en profil `dev`. Le cinquième passage, après redémarrage du PC, donne **14,9 ms pour A** et **8,6 ms pour B**.
 
+![Activation du moteur](docs/figures/activation-fr.svg)
 
-### Documentation
+| Première requête côté serveur | Mesures observées |
+| --- | --- |
+| Quatre passages de référence | 65 µs à 3,868 ms, dont sept mesures sous 0,6 ms |
+| Passage après redémarrage du PC | 15,77 ms pour A · 7,12 ms pour B |
 
-- [White Paper public — Français](docs/WHITE_PAPER_FR.md)
-- [Public White Paper — English](docs/WHITE_PAPER_EN.md)
+Ce dernier chrono englobe l’attente de la requête et son traitement côté serveur. Le passage après redémarrage fournit un point de comparaison ponctuel.
 
-### Collaboration
+## Périmètre et suite
 
-Les critiques des spécialistes Linux, cybersécurité et ingénierie logicielle sont encouragées. Le projet vise à établir une base expérimentale crédible pour de futures collaborations, avec des limites explicites et des preuves reproductibles.
+Le débit maximal, les paliers supérieurs à 200 cellules, l’endurance et la reproduction indépendante restent à mesurer. La coupure pendant une écriture partielle reste à qualifier sur la VM. [Livre blanc de synthèse](docs/WHITE_PAPER_FR.md)
 
 Développé en Suisse · Amador Perez
-
-*L'intelligence artificielle n'est pas mon point de départ. Les problèmes du monde réel le sont.*
-
-© 2026 Amador Perez.
-
