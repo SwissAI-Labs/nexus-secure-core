@@ -28,12 +28,14 @@ The internal R2 regression campaign covers the first five scenarios with six pas
 | 03 · Replacement | A new instance resumes service under valid authorization. The previous instance is retired and the independent domain continues to deliver verified reads. |
 | 04 · Application state recovery | An approved recovery restores the expected application state. The tested stale copies and inconsistent references are rejected. |
 | 05 · Supervisor loss | Old admissions remain rejected. Both domains recover under fresh authorization and replay leaves the confirmed publication unchanged. |
-| Interrupted publication write | The incomplete journal is rejected and preserved. Recovery from the approved state publishes the result once and replay leaves it unchanged. |
-| Interrupted revocation | In a test process interruption, partial state keeps the domain closed. After durable revocation, old access remains rejected and fresh authorization allows recovery. |
-| Service readiness | Readiness follows the first verified read. Rejected states remain closed in the scenarios exercised. |
-| VM power-off during service | Both domains recover. Old admissions remain rejected and publication replay produces no duplicate. |
-| VM power-off after confirmed revocation | The revocation is recovered byte for byte before reconciliation. The independent domain resumes first and keeps reading after the other returns. |
-| Normal shutdown | The instrumented A/B runs passed. The final check on run four found the test process groups empty. |
+| 06 · Interrupted publication write | The incomplete journal is rejected and preserved. Recovery from the approved state publishes the result once and replay leaves it unchanged. |
+| 07 · Interrupted revocation | In a test process interruption, partial state keeps the domain closed. After durable revocation, old access remains rejected and fresh authorization allows recovery. |
+| 08 · Service readiness | Readiness follows the first verified read. Rejected states remain closed in the scenarios exercised. |
+| 09 · VM power-off during service | Both domains recover. Old admissions remain rejected and publication replay produces no duplicate. |
+| 10 · VM power-off after confirmed revocation | The revocation is recovered byte for byte before reconciliation. The independent domain resumes first and keeps reading after the other returns. |
+| 11 · Normal shutdown | The instrumented A/B runs passed. The final check on run four found the test process groups empty. |
+
+Numbers identify rows in this table. Rows 01–05 correspond to the regression suite. Rows 06–11 list additional tests run separately.
 
 ## Results and charts
 

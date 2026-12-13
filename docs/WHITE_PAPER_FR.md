@@ -21,12 +21,14 @@ Les essais de charge et de chronométrage isolent deux questions. La charge mesu
 | 03 · Remplacement | Une nouvelle instance reprend le service avec une autorisation valide. L’ancienne instance est retirée et le domaine indépendant continue de fournir des lectures vérifiées. |
 | 04 · Restauration d’état métier | Une reprise valide retrouve l’état métier attendu. Les copies obsolètes et les références incohérentes sont refusées dans les cas exercés. |
 | 05 · Perte du superviseur | Les anciennes admissions restent refusées. Les deux domaines reprennent avec de nouvelles autorisations et le rejeu d’une publication confirmée laisse le résultat inchangé. |
-| Écriture de publication interrompue | Le journal incomplet est refusé et conservé. La reprise sur l’état approuvé publie le résultat une seule fois et le rejeu laisse le résultat inchangé. |
-| Interruption de la révocation | Lors d’un arrêt du processus de test, un état partiel maintient le domaine fermé. Après une révocation durable, l’ancien accès reste refusé et une nouvelle autorisation permet de reprendre. |
-| Disponibilité du service | Le signal de disponibilité suit la première lecture vérifiée. Les états rejetés dans les cas exercés restent fermés. |
-| Coupure de la VM en service | Les deux domaines redémarrent. Les anciennes admissions restent refusées et le rejeu ne crée aucun doublon. |
-| Coupure après révocation confirmée | La révocation est retrouvée à l’identique avant la réconciliation. Le domaine indépendant reprend en premier et continue de lire après la reprise de l’autre. |
-| Arrêts normaux | Les passages instrumentés A/B ont réussi. Sur le quatrième passage, le contrôle final a constaté la vidange des groupes de processus de cet essai. |
+| 06 · Écriture de publication interrompue | Le journal incomplet est refusé et conservé. La reprise sur l’état approuvé publie le résultat une seule fois et le rejeu laisse le résultat inchangé. |
+| 07 · Interruption de la révocation | Lors d’un arrêt du processus de test, un état partiel maintient le domaine fermé. Après une révocation durable, l’ancien accès reste refusé et une nouvelle autorisation permet de reprendre. |
+| 08 · Disponibilité du service | Le signal de disponibilité suit la première lecture vérifiée. Les états rejetés dans les cas exercés restent fermés. |
+| 09 · Coupure de la VM en service | Les deux domaines redémarrent. Les anciennes admissions restent refusées et le rejeu ne crée aucun doublon. |
+| 10 · Coupure après révocation confirmée | La révocation est retrouvée à l’identique avant la réconciliation. Le domaine indépendant reprend en premier et continue de lire après la reprise de l’autre. |
+| 11 · Arrêts normaux | Les passages instrumentés A/B ont réussi. Sur le quatrième passage, le contrôle final a constaté la vidange des groupes de processus de cet essai. |
+
+Les numéros servent au repérage dans ce tableau. Les lignes 01 à 05 correspondent à la série de non-régression. Les lignes 06 à 11 regroupent les essais complémentaires menés séparément.
 
 ## Résultats et graphiques
 
