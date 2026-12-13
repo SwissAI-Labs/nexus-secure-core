@@ -2,7 +2,9 @@
 
 <h1 align="center">Nexus Secure Core</h1>
 
-<p align="center"><strong>Designed to resist. Engineered to survive.</strong></p>
+<p align="center"><strong>Designed to resist. Engineered to survive.</strong><br />Maximum Resilience. Minimum Complexity.</p>
+
+<p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
 
 [Français](README.fr.md) · [Validated behavior](#validated-behavior) · [Results and charts](#results-and-charts) · [White paper](docs/WHITE_PAPER_EN.md)
 
