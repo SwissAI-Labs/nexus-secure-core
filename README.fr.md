@@ -59,6 +59,21 @@ Sur huit observations en profil de développement : minimum 10,3 ms, médiane 12
 | Interruptions | Deux scénarios de coupure VM qualifiés |
 | Arrêt normal | Contrôle final de nettoyage réussi sur le quatrième passage |
 
+## Campagnes de qualification — 7 au 11 décembre 2026
+
+Le bilan interne du 11 décembre rapporte **122 tests de suite réussis** et **7 campagnes réussies sur 7**. Ces catégories sont distinctes et ne s’additionnent pas.
+
+![Comparaison des profils de charge](docs/figures/campaign-comparison-fr.svg)
+
+| Indicateur à 200 cellules configurées | Standard | Variable |
+| --- | ---: | ---: |
+| Communications autorisées | 60 057 | 55 654 |
+| Débit observé (msg/s) | 200,00 | 185,19 |
+| Latence IPC médiane (ms) | 1,709 | 1,714 |
+| Latence client p99 (s) | 1,13 | 2,06 |
+
+**115 711 communications autorisées** au total sur ces deux campagnes. Les mesures client incluent l’attente et ne sont pas comparables directement aux mesures IPC. Les résultats proviennent du bilan interne du 11 décembre, distinct des essais du 13 décembre présentés ci-dessus ; ils ne constituent pas un audit indépendant.
+
 ## Perspectives
 
 Montée en charge progressive, endurance, analyse indépendante et qualification complémentaire des interruptions. Les résultats sont expérimentaux : ils ne constituent ni une certification ni une garantie de sécurité générale.
