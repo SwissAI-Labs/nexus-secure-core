@@ -59,6 +59,21 @@ Eight observations in a development build: minimum 10.3 ms, median 12.6 ms, maxi
 | Interruptions | Two VM power-off scenarios qualified |
 | Normal shutdown | Final cleanup check passed on the fourth run |
 
+## Qualification campaigns — 7–11 December 2026
+
+The internal report dated 11 December records **122 successful suite tests** and **7 successful campaigns out of 7**. These are distinct categories and must not be added together.
+
+![Load profile comparison](docs/figures/campaign-comparison-en.svg)
+
+| Metric at 200 configured cells | Standard | Variable |
+| --- | ---: | ---: |
+| Authorized communications | 60,057 | 55,654 |
+| Observed throughput (msg/s) | 200.00 | 185.19 |
+| Median IPC latency (ms) | 1.709 | 1.714 |
+| Client-side p99 latency (s) | 1.13 | 2.06 |
+
+**115,711 authorized communications** across these two campaigns. Client-side measurements include waiting time and are not directly comparable with IPC measurements. These results come from the internal 11 December report, separate from the 13 December tests above; they do not constitute an independent audit.
+
 ## Next steps
 
 Progressive load testing, endurance, independent review and additional interruption qualification. Experimental results do not constitute certification or a general security guarantee.
