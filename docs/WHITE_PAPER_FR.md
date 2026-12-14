@@ -1,62 +1,66 @@
-# Nexus Secure Core — livre blanc de synthèse
+# Nexus Secure Core — Livre blanc public
 
-[English](WHITE_PAPER_EN.md) · [Dossier de validation et graphiques](../README.fr.md)
+**Designed to resist. Engineered to survive.**  
+*Maximum Resilience. Minimum Complexity.*
 
-Nexus Secure Core est un projet suisse de recherche et développement sur la résilience des logiciels. Le prototype vise à contenir les effets d’un incident, préserver les fonctions indépendantes et rétablir un service dans un état vérifié.
+Recherche et développement suisse · Décembre 2026 · Amador Perez
 
-## Comment les résultats sont établis
+[English](WHITE_PAPER_EN.md) · [Résultats expérimentaux](../README.fr.md)
 
-Les comportements sont jugés à partir du résultat observé par le banc. Un refus attendu, la continuité du domaine sain et le résultat vérifié après reprise sont des critères distincts.
+## 1. Résumé exécutif
 
-Les campagnes de coupure comparent l’état relevé avant et après redémarrage, puis vérifient le comportement du service après reprise. La fenêtre chronométrée court du début de la séquence au signal de disponibilité après le démarrage de l’invité.
+Nexus Secure Core explore une approche de la sécurité applicative centrée sur le confinement des incidents et la continuité des fonctions indépendantes. Le projet vise un socle réutilisable, sobre en ressources et suffisamment simple pour être maintenu et évalué. Il s'agit d'un prototype de recherche, non d'un produit certifié.
 
-Les essais de charge et de chronométrage isolent deux questions. La charge mesure un débit utile à effectif donné. Le témoin instrumenté mesure des opérations individuelles à faible charge. La durée, le niveau de charge et le profil de build font partie du résultat.
+## 2. Vision et motivation
 
-## Comportements validés
+La transformation numérique multiplie les interdépendances entre logiciels, données et équipements. Une défaillance locale peut alors perturber des activités qui n'ont aucun rapport direct avec son origine. La prévention reste indispensable, mais elle doit être complétée par la capacité à limiter les conséquences d'un incident et à rétablir un fonctionnement fiable.
 
-| Scénario | Comportement observé |
+Nexus Secure Core ambitionne de faire de cette résilience une propriété de conception, plutôt qu'une correction ajoutée après le développement.
+
+## 3. Principes de conception
+
+- **Confinement :** limiter le périmètre affecté par un incident.
+- **Continuité :** préserver les activités indépendantes lorsque les conditions de sécurité le permettent.
+- **Reprise vérifiée :** privilégier un état cohérent plutôt qu'un redémarrage aveugle.
+- **Sobriété :** maîtriser les ressources et la complexité opérationnelle.
+- **Évaluabilité :** établir les résultats à partir de mesures et de critères observables.
+
+Ces principes décrivent des objectifs fonctionnels. Les mécanismes internes, interfaces et détails d'implémentation confidentiels sont volontairement exclus de cette publication.
+
+## 4. Applications envisagées
+
+| Domaine | Exemple d'intérêt potentiel |
 | --- | --- |
-| 01 · Confinement et médiation | Les lectures autorisées aboutissent. Les accès hors périmètre sont refusés et l’activité indépendante se poursuit. |
-| 02 · Révocation ciblée | Une ancienne autorisation est refusée sur un canal déjà ouvert après révocation. Le domaine indépendant continue de répondre. |
-| 03 · Remplacement | Une nouvelle instance reprend le service avec une autorisation valide. L’ancienne instance est retirée et le domaine indépendant continue de fournir des lectures vérifiées. |
-| 04 · Restauration d’état métier | Une reprise valide retrouve l’état métier attendu. Les copies obsolètes et les références incohérentes sont refusées dans les cas exercés. |
-| 05 · Perte du superviseur | Les anciennes admissions restent refusées. Les deux domaines reprennent avec de nouvelles autorisations et le rejeu d’une publication confirmée laisse le résultat inchangé. |
-| 06 · Écriture de publication interrompue | Le journal incomplet est refusé et conservé. La reprise sur l’état approuvé publie le résultat une seule fois et le rejeu laisse le résultat inchangé. |
-| 07 · Interruption de la révocation | Lors d’un arrêt du processus de test, un état partiel maintient le domaine fermé. Après une révocation durable, l’ancien accès reste refusé et une nouvelle autorisation permet de reprendre. |
-| 08 · Disponibilité du service | Le signal de disponibilité suit la première lecture vérifiée. Les états rejetés dans les cas exercés restent fermés. |
-| 09 · Coupure de la VM en service | Les deux domaines redémarrent. Les anciennes admissions restent refusées et le rejeu ne crée aucun doublon. |
-| 10 · Coupure après révocation confirmée | La révocation est retrouvée à l’identique avant la réconciliation. Le domaine indépendant reprend en premier et continue de lire après la reprise de l’autre. |
-| 11 · Arrêts normaux | Les passages instrumentés A/B ont réussi. Sur le quatrième passage, le contrôle final a constaté la vidange des groupes de processus de cet essai. |
+| Industrie et production | Préserver des fonctions de suivi de production indépendantes d'un module documentaire défaillant. |
+| Intelligence artificielle | Encadrer les activités de composants IA et limiter les conséquences d'une erreur locale. |
+| Robotique et automatisation | Contribuer à la résilience des services logiciels auxiliaires, sans remplacer les dispositifs de sécurité fonctionnelle. |
+| Applications d'entreprise | Réduire les interruptions généralisées et faciliter une reprise ciblée. |
+| Cybersécurité | Compléter les dispositifs de prévention, détection et réponse existants. |
 
-Les numéros servent au repérage dans ce tableau. Les lignes 01 à 05 correspondent à la série de non-régression. Les lignes 06 à 11 regroupent les essais complémentaires menés séparément.
+Ces exemples sont des pistes d'intégration, pas des déploiements validés. Chaque usage exige une analyse des risques et une qualification spécifique.
 
-## Résultats et graphiques
+## 5. Méthodologie expérimentale
 
-### Charge à 200 cellules
+La qualification distingue les refus attendus, la continuité des activités indépendantes, la cohérence après reprise et les performances. Les essais de charge mesurent un débit utile à effectif et durée définis ; les essais de chronométrage à faible charge répondent à une question différente. Les résultats de reprise excluent le démarrage du système invité.
 
-Sur quatre passages de cinq minutes, chacun a traité **60 000 lectures vérifiées dans les délais**, soit **200 lectures/s**. L’usage moyen a été de **39 à 40 % d’un cœur** et la mémoire médiane d’environ **1,12 à 1,13 Gio**. Le graphique montre le plus grand intervalle observé entre confirmations du domaine indépendant B, à débit offert constant. Le p99 entre début de service et accusé est de **4,5 à 4,8 ms**. Depuis l’échéance du tour, il est de **411 à 428 ms**.
+## 6. Premiers résultats
 
-![Régularité de B à 200 cellules](figures/quota-fr.svg)
+Au 13 décembre 2026, quatre passages de cinq minutes à 200 cellules ont chacun délivré 60 000 lectures vérifiées dans les délais, soit 240 000 au total. Le débit testé est de 200 lectures/s, avec une utilisation CPU moyenne de 39–40 % d'un cœur et une mémoire médiane de 1,12–1,13 Gio sur Ubuntu ARM64 virtualisé.
 
-### Reprise après coupure
+La campagne interne R2 rapporte six tests réussis sur six. Des essais complémentaires ont porté sur la reprise, la continuité et les interruptions. Les durées observées de reprise après démarrage de la VM sont comprises entre 171 et 233 ms (arrondies).
 
-Les durées ci-dessous vont du début de la séquence de reprise à la disponibilité observée, après le démarrage d’Ubuntu. Elles incluent le démarrage du service et ses vérifications.
+Les graphiques, périmètres de mesure et chiffres détaillés figurent dans le [dossier expérimental](../README.fr.md).
 
-![Reprise du service après coupure](figures/recovery-fr.svg)
+## 7. Limites et feuille de route
 
-### Chronométrage interne
+Le débit maximal, les charges supérieures à 200 cellules, l'endurance prolongée et la reproduction indépendante restent à établir. La qualification doit progresser sans sacrifier la stabilité ni les réserves matérielles. Une analyse indépendante et des évaluations de sécurité complémentaires sont nécessaires avant toute revendication de maturité opérationnelle.
 
-Sur les quatre premiers passages à faible charge, `activate()` a pris **10,3 à 23,2 ms**, avec une médiane de **12,6 ms** sur huit observations en profil `dev`. Le cinquième passage, après redémarrage du PC, donne **14,9 ms pour A** et **8,6 ms pour B**.
+Nexus Secure Core ne remplace ni les sauvegardes, ni la supervision, ni les contrôles de sécurité spécialisés. Aucune conformité réglementaire ou certification n'est revendiquée.
 
-![Activation du moteur](figures/activation-fr.svg)
+## 8. Conclusion
 
-| Première requête côté serveur | Mesures observées |
-| --- | --- |
-| Quatre passages de référence | 65 µs à 3,868 ms, dont sept mesures sous 0,6 ms |
-| Passage après redémarrage du PC | 15,77 ms pour A · 7,12 ms pour B |
+L'ambition est de rendre les applications plus résistantes aux incidents tout en restant simples à exploiter. La valeur du projet devra être démontrée par des résultats reproductibles, une sécurité évaluée et des intégrations adaptées aux besoins réels.
 
-Ce dernier chrono englobe l’attente de la requête et son traitement côté serveur. Le passage après redémarrage fournit un point de comparaison ponctuel.
+---
 
-## Périmètre et suite
-
-Le débit maximal, les paliers supérieurs à 200 cellules, l’endurance et la reproduction indépendante restent à mesurer. La coupure pendant une écriture partielle reste à qualifier sur la VM.
+Développé en Suisse · SwissAI-Labs
