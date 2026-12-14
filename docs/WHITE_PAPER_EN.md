@@ -1,62 +1,66 @@
-# Nexus Secure Core — white paper summary
+# Nexus Secure Core — Public white paper
 
-[Français](WHITE_PAPER_FR.md) · [Validation results and charts](../README.md)
+**Designed to resist. Engineered to survive.**  
+*Maximum Resilience. Minimum Complexity.*
 
-Nexus Secure Core is a Swiss software resilience research project. The prototype aims to contain incidents, maintain independent functions, and restore service to a verified state.
+Swiss research and development · December 2026 · Amador Perez
 
-## How results are established
+[Français](WHITE_PAPER_FR.md) · [Experimental results](../README.md)
 
-The tests assess observable behavior. An expected denial, continuity of a healthy domain, and a verified result after recovery are separate criteria.
+## 1. Executive summary
 
-Power-off scenarios compare the recorded state before and after reboot, then verify how service resumes. The clock runs from the start of the recovery sequence to readiness after the guest has booted.
+Nexus Secure Core explores application security centered on incident containment and continuity of independent functions. The project aims to provide a reusable, resource-efficient foundation that remains simple enough to maintain and evaluate. It is a research prototype, not a certified product.
 
-The load and timing runs answer separate questions. The load test measures delivered throughput at a given cell count. The instrumented witness measures individual operations at low load. Duration, workload and build profile form part of each reported result.
+## 2. Vision and motivation
 
-## Validated behavior
+Digital transformation increases dependencies between software, data and equipment. A local failure can disrupt activities unrelated to its origin. Prevention remains essential, but must be complemented by the ability to limit incident consequences and restore reliable operation.
 
-| Scenario | Observed behavior |
+Nexus Secure Core aims to make resilience a design property rather than a correction added after development.
+
+## 3. Design principles
+
+- **Containment:** limit the scope affected by an incident.
+- **Continuity:** preserve independent activities when security conditions permit.
+- **Verified recovery:** prioritize consistent state over blind restart.
+- **Efficiency:** control resource use and operational complexity.
+- **Evaluability:** establish results through observable criteria and measurements.
+
+These principles describe functional objectives. Confidential internal mechanisms, interfaces and implementation details are deliberately excluded from this publication.
+
+## 4. Potential applications
+
+| Domain | Example of potential value |
 | --- | --- |
-| 01 · Containment and mediation | Authorized reads succeed. Out-of-scope access is rejected, and the independent workload continues. |
-| 02 · Targeted revocation | A previously open channel rejects the old authorization after revocation. The independent domain continues to respond. |
-| 03 · Replacement | A new instance resumes service under valid authorization. The previous instance is retired and the independent domain continues to deliver verified reads. |
-| 04 · Application state recovery | An approved recovery restores the expected application state. The tested stale copies and inconsistent references are rejected. |
-| 05 · Supervisor loss | Old admissions remain rejected. Both domains recover under fresh authorization and replay leaves the confirmed publication unchanged. |
-| 06 · Interrupted publication write | The incomplete journal is rejected and preserved. Recovery from the approved state publishes the result once and replay leaves it unchanged. |
-| 07 · Interrupted revocation | In a test process interruption, partial state keeps the domain closed. After durable revocation, old access remains rejected and fresh authorization allows recovery. |
-| 08 · Service readiness | Readiness follows the first verified read. Rejected states remain closed in the scenarios exercised. |
-| 09 · VM power-off during service | Both domains recover. Old admissions remain rejected and publication replay produces no duplicate. |
-| 10 · VM power-off after confirmed revocation | The revocation is recovered byte for byte before reconciliation. The independent domain resumes first and keeps reading after the other returns. |
-| 11 · Normal shutdown | The instrumented A/B runs passed. The final check on run four found the test process groups empty. |
+| Manufacturing | Preserve independent production-monitoring functions when a document module fails. |
+| Artificial intelligence | Constrain AI component activities and limit the consequences of local errors. |
+| Robotics and automation | Support resilience of auxiliary software services without replacing functional safety systems. |
+| Enterprise applications | Reduce widespread disruption and support targeted recovery. |
+| Cybersecurity | Complement existing prevention, detection and response capabilities. |
 
-Numbers identify rows in this table. Rows 01–05 correspond to the regression suite. Rows 06–11 list additional tests run separately.
+These examples are integration opportunities, not validated deployments. Each use requires its own risk assessment and qualification.
 
-## Results and charts
+## 5. Experimental methodology
 
-### Load at 200 cells
+Qualification distinguishes expected denials, continuity of independent activities, consistency after recovery and performance. Load tests measure useful throughput at a defined population and duration; low-load timing tests answer a different question. Recovery measurements exclude guest operating system boot time.
 
-All four five-minute runs completed **60,000 verified reads within the test deadlines** per run, or **200 reads/s**. Average CPU usage was **39–40% of one core**, and median memory use was about **1.12–1.13 GiB**. The chart shows the longest observed gap between confirmations of the independent domain B at a fixed offered rate. Service-start-to-acknowledgment p99 was **4.5–4.8 ms**. The p99 from the scheduled turn was **411–428 ms**.
+## 6. Initial results
 
-![Domain B at 200 cells](figures/quota-en.svg)
+As of 13 December 2026, four five-minute runs at 200 cells each delivered 60,000 verified reads within deadlines, totaling 240,000. Tested throughput was 200 reads/s, with average CPU use of 39–40% of one core and median memory use of 1.12–1.13 GiB on virtualized Ubuntu ARM64.
 
-### Recovery after VM power-off
+The internal R2 campaign reports six passing tests out of six. Additional tests addressed recovery, continuity and interruptions. Observed recovery durations after VM boot ranged from 171 to 233 ms (rounded).
 
-These durations run from the start of the recovery sequence to observed readiness, after Ubuntu has booted. They include service startup and its checks.
+Charts, measurement boundaries and detailed figures are available in the [experimental results](../README.md).
 
-![Service recovery after power-off](figures/recovery-en.svg)
+## 7. Limitations and roadmap
 
-### Engine timing
+Maximum throughput, loads above 200 cells, extended endurance and independent reproduction remain to be established. Qualification must progress without sacrificing stability or hardware reserves. Independent review and additional security evaluations are necessary before claiming operational maturity.
 
-Across the first four low-load runs, `activate()` took **10.3–23.2 ms**, with a median of **12.6 ms** over eight observations in a development build. The fifth run, after restarting the host PC, gave **14.9 ms for A** and **8.6 ms for B**.
+Nexus Secure Core does not replace backups, monitoring or specialized security controls. No regulatory compliance or certification is claimed.
 
-![Engine activation](figures/activation-en.svg)
+## 8. Conclusion
 
-| First server-side request | Observed timing |
-| --- | --- |
-| Four baseline runs | 65 µs to 3.868 ms, with seven readings below 0.6 ms |
-| Run after restarting the host PC | 15.77 ms for A · 7.12 ms for B |
+The ambition is to make applications more resilient to incidents while keeping them straightforward to operate. The project's value must be demonstrated through reproducible results, evaluated security and integrations suited to real-world needs.
 
-This timing includes both waiting for the first request and serving it. The post-restart run provides one comparison point.
+---
 
-## Scope and next steps
-
-Maximum throughput, load above 200 cells, endurance and independent reproduction remain to be measured. VM power-off during a partial write remains to be qualified.
+Developed in Switzerland · SwissAI-Labs
