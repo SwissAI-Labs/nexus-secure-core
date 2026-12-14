@@ -6,66 +6,65 @@
 
 <p align="center"><img src="https://img.shields.io/badge/Swiss-Made-red?style=for-the-badge" alt="Swiss Made" /> <img src="https://img.shields.io/badge/Status-V0%20prototype-087E8B?style=for-the-badge" alt="V0 prototype" /></p>
 
-Nexus Secure Core est un projet suisse qui développe un socle de sécurité pour les applications. Son but est de limiter les conséquences d’une panne ou d’une intrusion à la partie touchée, afin que le reste de l’application puisse continuer à travailler.
+[English](README.md) · [Livre blanc](docs/WHITE_PAPER_FR.md)
 
-Imagine une application industrielle dont une fonction d’import de documents devient suspecte. L’objectif est de pouvoir suspendre cette fonction et retirer ses accès pendant que les autres tâches continuent. La fonction isolée peut ensuite reprendre une fois son état vérifié.
+## Vision
 
-**État du projet** — prototype de recherche et développement. Les résultats ci-dessous résument les essais réalisés sur une machine virtuelle Ubuntu ARM64 au 13 décembre 2026.
+Nexus Secure Core est un projet suisse de recherche et développement sur la sécurité applicative. Son objectif est de contenir les incidents, préserver les fonctions indépendantes et permettre une reprise vérifiée, avec une complexité maîtrisée.
 
-[English](README.md) · [Comportements validés](#comportements-validés) · [Résultats et graphiques](#résultats-et-graphiques) · [Livre blanc](docs/WHITE_PAPER_FR.md)
+## Tableau de bord expérimental
 
-| 200 cellules D1 testées | 200 lectures vérifiées/s | 2 scénarios de coupure validés |
-| :---: | :---: | :---: |
+**Qualification interne au 13 décembre 2026 · Ubuntu ARM64 virtualisé**
 
-## Comportements validés
+| Indicateur | Résultat observé |
+| --- | ---: |
+| Cellules testées | **200** |
+| Lectures vérifiées cumulées (4 × 5 min) | **240 000** |
+| Débit imposé et délivré | **200 lectures/s** |
+| CPU moyen | **39–40 % d’un cœur** |
+| Mémoire médiane | **1,12–1,13 Gio** |
+| Non-régression R2 | **6 réussites / 6 tests** |
 
-La campagne interne de non-régression du lot R2 couvre les cinq premiers scénarios avec six tests réussis, zéro échec et zéro ignoré. Les essais de disponibilité et de coupure sont des campagnes distinctes.
+## Performances et régularité
 
-| Scénario | Comportement observé |
-| --- | --- |
-| 01 · Confinement et médiation | Les lectures autorisées aboutissent. Les accès hors périmètre sont refusés et l’activité indépendante se poursuit. |
-| 02 · Révocation ciblée | Une ancienne autorisation est refusée sur un canal déjà ouvert après révocation. Le domaine indépendant continue de répondre. |
-| 03 · Remplacement | Une nouvelle instance reprend le service avec une autorisation valide. L’ancienne instance est retirée et le domaine indépendant continue de fournir des lectures vérifiées. |
-| 04 · Restauration d’état métier | Une reprise valide retrouve l’état métier attendu. Les copies obsolètes et les références incohérentes sont refusées dans les cas exercés. |
-| 05 · Perte du superviseur | Les anciennes admissions restent refusées. Les deux domaines reprennent avec de nouvelles autorisations et le rejeu d’une publication confirmée laisse le résultat inchangé. |
-| 06 · Écriture de publication interrompue | Le journal incomplet est refusé et conservé. La reprise sur l’état approuvé publie le résultat une seule fois et le rejeu laisse le résultat inchangé. |
-| 07 · Interruption de la révocation | Lors d’un arrêt du processus de test, un état partiel maintient le domaine fermé. Après une révocation durable, l’ancien accès reste refusé et une nouvelle autorisation permet de reprendre. |
-| 08 · Disponibilité du service | Le signal de disponibilité suit la première lecture vérifiée. Les états rejetés dans les cas exercés restent fermés. |
-| 09 · Coupure de la VM en service | Les deux domaines redémarrent. Les anciennes admissions restent refusées et le rejeu ne crée aucun doublon. |
-| 10 · Coupure après révocation confirmée | La révocation est retrouvée à l’identique avant la réconciliation. Le domaine indépendant reprend en premier et continue de lire après la reprise de l’autre. |
-| 11 · Arrêts normaux | Les passages instrumentés A/B ont réussi. Sur le quatrième passage, le contrôle final a constaté la vidange des groupes de processus de cet essai. |
+![Régularité à 200 cellules](docs/figures/quota-fr.svg)
 
-Les numéros servent au repérage dans ce tableau. Les lignes 01 à 05 correspondent à la série de non-régression. Les lignes 06 à 11 regroupent les essais complémentaires menés séparément.
+| Périmètre de mesure | p99 observé |
+| --- | ---: |
+| Début de service → confirmation | 4,5–4,8 ms |
+| Échéance planifiée → confirmation | 411–428 ms |
 
-## Résultats et graphiques
+Ces mesures ne sont pas interchangeables. Le débit testé n’est pas le débit maximal.
 
-### Charge à 200 cellules
+## Résilience et reprise
 
-Sur quatre passages de cinq minutes, chacun a traité **60 000 lectures vérifiées dans les délais**, soit **200 lectures/s**. L’usage moyen a été de **39 à 40 % d’un cœur** et la mémoire médiane d’environ **1,12 à 1,13 Gio**. Le graphique montre le plus grand intervalle observé entre confirmations du domaine indépendant B, à débit offert constant. Le p99 entre début de service et accusé est de **4,5 à 4,8 ms**. Depuis l’échéance du tour, il est de **411 à 428 ms**.
+![Reprise après interruption de la VM](docs/figures/recovery-fr.svg)
 
-![Régularité de B à 200 cellules](docs/figures/quota-fr.svg)
+Les durées observées (171–233 ms, arrondies) couvrent la séquence de reprise après démarrage de la VM, et non le redémarrage complet.
 
-### Reprise après coupure
-
-Les durées ci-dessous vont du début de la séquence de reprise à la disponibilité observée, après le démarrage d’Ubuntu. Elles incluent le démarrage du service et ses vérifications.
-
-![Reprise du service après coupure](docs/figures/recovery-fr.svg)
-
-### Chronométrage interne
-
-Sur les quatre premiers passages à faible charge, `activate()` a pris **10,3 à 23,2 ms**, avec une médiane de **12,6 ms** sur huit observations en profil `dev`. Le cinquième passage, après redémarrage du PC, donne **14,9 ms pour A** et **8,6 ms pour B**.
+## Chronométrage à faible charge
 
 ![Activation du moteur](docs/figures/activation-fr.svg)
 
-| Première requête côté serveur | Mesures observées |
+Sur huit observations en profil de développement : minimum 10,3 ms, médiane 12,6 ms, maximum 23,2 ms. Deux observations supplémentaires après redémarrage de l’hôte : 14,9 et 8,6 ms.
+
+## Qualification fonctionnelle
+
+| Domaine | Résultat interne observé |
 | --- | --- |
-| Quatre passages de référence | 65 µs à 3,868 ms, dont sept mesures sous 0,6 ms |
-| Passage après redémarrage du PC | 15,77 ms pour A · 7,12 ms pour B |
+| Isolation et contrôle d’accès | Refus des accès hors périmètre dans les cas testés |
+| Révocation | Anciennes autorisations refusées |
+| Continuité | Activité indépendante préservée dans les scénarios ciblés |
+| Reprise | Restauration et vérification de l’état attendu |
+| Interruptions | Deux scénarios de coupure VM qualifiés |
+| Arrêt normal | Contrôle final de nettoyage réussi sur le quatrième passage |
 
-Ce dernier chrono englobe l’attente de la requête et son traitement côté serveur. Le passage après redémarrage fournit un point de comparaison ponctuel.
+## Perspectives
 
-## Périmètre et suite
+Montée en charge progressive, endurance, analyse indépendante et qualification complémentaire des interruptions. Les résultats sont expérimentaux : ils ne constituent ni une certification ni une garantie de sécurité générale.
 
-Le débit maximal, les paliers supérieurs à 200 cellules, l’endurance et la reproduction indépendante restent à mesurer. La coupure pendant une écriture partielle reste à qualifier sur la VM. [Livre blanc de synthèse](docs/WHITE_PAPER_FR.md)
+Le [livre blanc](docs/WHITE_PAPER_FR.md) présente la vision, les principes et les applications envisagées. Les mécanismes confidentiels ne sont pas décrits ici.
+
+---
 
 Développé en Suisse · Amador Perez
