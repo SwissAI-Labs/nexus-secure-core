@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396" role="img" aria-labelledby="title desc">
+  <title id="title">Time to the last confirmed read in each round</title>
+  <desc id="desc">Each round includes 4,000 reads. All 30 rounds finished within one second. Round 6 of run 2 took the longest at 911.7 ms.</desc>
+  <rect width="1080" height="396" rx="18" fill="#0e1e2b"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f2f9fc">
+    <text x="36" y="47" font-size="28" font-weight="700">Time to the last confirmed read in each round</text>
+    <rect x="813" y="19" width="229" height="40" rx="20" fill="#173d41"/>
+    <text x="927" y="46" text-anchor="middle" fill="#84eddb" font-size="21" font-weight="700">30 of 30 on time</text>
+    <rect x="38" y="76" width="15" height="15" rx="3" fill="#41d7bc"/>
+    <text x="62" y="91" fill="#dbe8ef" font-size="20">Run 1</text>
+    <rect x="207" y="76" width="15" height="15" rx="3" fill="#87baf9"/>
+    <text x="231" y="91" fill="#dbe8ef" font-size="20">Run 2</text>
+    <rect x="376" y="76" width="15" height="15" rx="3" fill="#e6f3f6"/>
+    <text x="400" y="91" fill="#dbe8ef" font-size="20">Run 3</text>
+    <rect x="568" y="104" width="84" height="274" rx="9" fill="#24434c"/>
+    <text x="610" y="91" font-size="20" font-weight="700" text-anchor="middle" fill="#8ce7da">Revocation</text>
+    <text x="1038" y="91" font-size="19" text-anchor="end" fill="#c7d9e2">One-second deadline</text>
+    <path d="M110 334H1038" stroke="#37515e" stroke-width="1.5"/>
+    <text x="97" y="340" fill="#cadce6" font-size="18" text-anchor="end">0 ms</text>
+    <path d="M110 280.5H1038" stroke="#37515e" stroke-width="1.5"/>
+    <text x="97" y="286.5" fill="#cadce6" font-size="18" text-anchor="end">250 ms</text>
+    <path d="M110 227H1038" stroke="#37515e" stroke-width="1.5"/>
+    <text x="97" y="233" fill="#cadce6" font-size="18" text-anchor="end">500 ms</text>
+    <path d="M110 173.5H1038" stroke="#37515e" stroke-width="1.5"/>
+    <text x="97" y="179.5" fill="#cadce6" font-size="18" text-anchor="end">750 ms</text>
+    <path d="M110 120H1038" stroke="#91dace" stroke-dasharray="7 5" stroke-width="1.5"/>
+    <text x="97" y="126" fill="#cadce6" font-size="18" text-anchor="end">1,000 ms</text>
+    <g>
+      <rect x="126" y="163.216" width="16" height="170.784" rx="3" fill="#41d7bc"><title>Run 1 · Round 1 · 798.054 ms</title></rect>
+      <rect x="147" y="165.302" width="16" height="168.698" rx="3" fill="#87baf9"><title>Run 2 · Round 1 · 788.309 ms</title></rect>
+      <rect x="168" y="207.734" width="16" height="126.266" rx="3" fill="#e6f3f6"><title>Run 3 · Round 1 · 590.029 ms</title></rect>
+      <text x="155" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">1</text>
+    </g>
+    <g>
+      <rect x="217" y="173.558" width="16" height="160.442" rx="3" fill="#41d7bc"><title>Run 1 · Round 2 · 749.728 ms</title></rect>
+      <rect x="238" y="170.532" width="16" height="163.468" rx="3" fill="#87baf9"><title>Run 2 · Round 2 · 763.869 ms</title></rect>
+      <rect x="259" y="149.891" width="16" height="184.109" rx="3" fill="#e6f3f6"><title>Run 3 · Round 2 · 860.323 ms</title></rect>
+      <text x="246" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">2</text>
+    </g>
+    <g>
+      <rect x="308" y="171.543" width="16" height="162.457" rx="3" fill="#41d7bc"><title>Run 1 · Round 3 · 759.145 ms</title></rect>
+      <rect x="329" y="165.950" width="16" height="168.050" rx="3" fill="#87baf9"><title>Run 2 · Round 3 · 785.282 ms</title></rect>
+      <rect x="350" y="175.337" width="16" height="158.663" rx="3" fill="#e6f3f6"><title>Run 3 · Round 3 · 741.418 ms</title></rect>
+      <text x="337" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">3</text>
+    </g>
+    <g>
+      <rect x="399" y="181.547" width="16" height="152.453" rx="3" fill="#41d7bc"><title>Run 1 · Round 4 · 712.396 ms</title></rect>
+      <rect x="420" y="169.138" width="16" height="164.862" rx="3" fill="#87baf9"><title>Run 2 · Round 4 · 770.385 ms</title></rect>
+      <rect x="441" y="160.406" width="16" height="173.594" rx="3" fill="#e6f3f6"><title>Run 3 · Round 4 · 811.185 ms</title></rect>
+      <text x="428" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">4</text>
+    </g>
+    <g>
+      <rect x="490" y="188.525" width="16" height="145.475" rx="3" fill="#41d7bc"><title>Run 1 · Round 5 · 679.790 ms</title></rect>
+      <rect x="511" y="174.481" width="16" height="159.519" rx="3" fill="#87baf9"><title>Run 2 · Round 5 · 745.414 ms</title></rect>
+      <rect x="532" y="146.782" width="16" height="187.218" rx="3" fill="#e6f3f6"><title>Run 3 · Round 5 · 874.849 ms</title></rect>
+      <text x="519" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">5</text>
+    </g>
+    <g>
+      <rect x="581" y="145.756" width="16" height="188.244" rx="3" fill="#41d7bc"><title>Run 1 · Round 6 · 879.643 ms</title></rect>
+      <rect x="602" y="138.896" width="16" height="195.104" rx="3" fill="#87baf9"><title>Run 2 · Round 6 · 911.700 ms</title></rect>
+      <rect x="623" y="148.903" width="16" height="185.097" rx="3" fill="#e6f3f6"><title>Run 3 · Round 6 · 864.938 ms</title></rect>
+      <text x="610" y="365" font-size="21" font-weight="700" fill="#92ffeb" text-anchor="middle">6</text>
+    </g>
+    <g>
+      <rect x="672" y="171.259" width="16" height="162.741" rx="3" fill="#41d7bc"><title>Run 1 · Round 7 · 760.470 ms</title></rect>
+      <rect x="693" y="167.866" width="16" height="166.134" rx="3" fill="#87baf9"><title>Run 2 · Round 7 · 776.325 ms</title></rect>
+      <rect x="714" y="174.260" width="16" height="159.740" rx="3" fill="#e6f3f6"><title>Run 3 · Round 7 · 746.449 ms</title></rect>
+      <text x="701" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">7</text>
+    </g>
+    <g>
+      <rect x="763" y="171.301" width="16" height="162.699" rx="3" fill="#41d7bc"><title>Run 1 · Round 8 · 760.275 ms</title></rect>
+      <rect x="784" y="167.624" width="16" height="166.376" rx="3" fill="#87baf9"><title>Run 2 · Round 8 · 777.460 ms</title></rect>
+      <rect x="805" y="165.917" width="16" height="168.083" rx="3" fill="#e6f3f6"><title>Run 3 · Round 8 · 785.434 ms</title></rect>
+      <text x="792" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">8</text>
+    </g>
+    <g>
+      <rect x="854" y="172.685" width="16" height="161.315" rx="3" fill="#41d7bc"><title>Run 1 · Round 9 · 753.808 ms</title></rect>
+      <rect x="875" y="163.667" width="16" height="170.333" rx="3" fill="#87baf9"><title>Run 2 · Round 9 · 795.947 ms</title></rect>
+      <rect x="896" y="167.382" width="16" height="166.618" rx="3" fill="#e6f3f6"><title>Run 3 · Round 9 · 778.588 ms</title></rect>
+      <text x="883" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">9</text>
+    </g>
+    <g>
+      <rect x="945" y="174.285" width="16" height="159.715" rx="3" fill="#41d7bc"><title>Run 1 · Round 10 · 746.333 ms</title></rect>
+      <rect x="966" y="170.736" width="16" height="163.264" rx="3" fill="#87baf9"><title>Run 2 · Round 10 · 762.916 ms</title></rect>
+      <rect x="987" y="169.502" width="16" height="164.498" rx="3" fill="#e6f3f6"><title>Run 3 · Round 10 · 768.681 ms</title></rect>
+      <text x="974" y="365" font-size="21" font-weight="400" fill="#ccdde5" text-anchor="middle">10</text>
+    </g>
+    <text x="97" y="365" font-size="19" text-anchor="end" fill="#ccdde5">Round</text>
+  </g>
+</svg>

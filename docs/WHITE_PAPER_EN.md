@@ -43,17 +43,29 @@ These examples are integration opportunities, not validated deployments. Each us
 
 Qualification distinguishes expected denials, continuity of independent activities, consistency after recovery and performance. Load tests measure useful throughput at a defined population and duration; low-load timing tests answer a different question. Recovery measurements exclude guest operating system boot time.
 
-## 6. Initial results
+## 6. Experimental results
 
-As of 13 December 2026, four five-minute runs at 200 cells each delivered 60,000 verified reads within deadlines, totaling 240,000. Tested throughput was 200 reads/s, with average CPU use of 39–40% of one core and median memory use of 1.12–1.13 GiB on virtualized Ubuntu ARM64.
+### 17–18 December 2026 · 4,000 concurrent cells
 
-The internal R2 campaign reports six passing tests out of six. Additional tests addressed recovery, continuity and interruptions. Observed recovery durations after VM boot ranged from 171 to 233 ms (rounded).
+Three ten-second runs delivered **120,000 reads acknowledged on time**. Each of the 4,000 lightweight Rust cells had one read due in every one-second round. The longest round took 911.7 ms. After each run, the harness verified shutdown and cleanup for every instance.
 
-Charts, measurement boundaries and detailed figures are available in the [experimental results](../README.md).
+All three runs used the same Ubuntu ARM64 virtual machine with a shared CPU quota equivalent to two cores. Starting the cells took 52.9–54.9 seconds outside the load window. Peak memory for the group ranged from 1,221.4 to 1,244.4 MiB.
+
+In round six, the harness revoked a test cell’s permissions and verified that it had stopped before starting its replacement. Attempts to reuse old permissions were denied. An independent cell completed 64 monitoring reads per run. Run two skipped one 10 ms slot. Run three evaluated a change to how the replacement cell starts. It skipped no slots, but durable confirmation of revocation took 22.834 ms, up from 12.527 and 13.059 ms. This measurement includes independent verification after the call returns.
+
+The [three-run summary](../README.md#results) explains the timing boundaries and how the third run’s archive was reprocessed. The [30-round dataset](results/4000-rounds.csv) gives the time in milliseconds from each scheduled round start to its last acknowledgment.
+
+### 13 December 2026 · 200 cells over five minutes
+
+Four five-minute runs at 200 cells each delivered 60,000 verified reads within their deadlines, totaling 240,000. The fixed load was 200 reads per second, with average CPU use of 39–40% of one core and median memory use of 1.12–1.13 GiB on virtualized Ubuntu ARM64.
+
+The internal R2 campaign recorded six passing tests out of six. Additional tests addressed recovery, continuity and interruptions. Service recovery after VM boot took 171–233 ms (rounded).
 
 ## 7. Limitations and roadmap
 
-Maximum throughput, loads above 200 cells, extended endurance and independent reproduction remain to be established. Qualification must progress without sacrificing stability or hardware reserves. Independent review and additional security evaluations are necessary before claiming operational maturity.
+The 200-cell and 4,000-cell experiments differ in duration, workload and software versions. They cannot establish a speedup factor. Lightweight cell counts do not predict how many AI models a machine can run.
+
+The priorities are consistent revocation timing, continuity of independent functions, endurance under load and independent reproduction. Maximum throughput and capacity on other hardware remain unknown.
 
 Nexus Secure Core does not replace backups, monitoring or specialized security controls. No regulatory compliance or certification is claimed.
 

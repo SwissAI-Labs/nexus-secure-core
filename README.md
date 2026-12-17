@@ -9,15 +9,71 @@
   <a href="#results">Results</a>
 </p>
 
-**Nexus Secure Core** is a Swiss research project that puts access control and recovery at the heart of application design. Each component runs in a *cell* with its own permissions. The goal is to contain an incident in one cell while independent cells keep working.
+**Nexus Secure Core** is a Swiss research project that puts security at the heart of application design. Each component runs in a *cell* with its own permissions. If one cell is compromised, the goal is to contain the incident while independent functions keep working.
 
-### An example from industrial AI
+## 🎉 Nexus reaches 4,000 concurrent cells
 
-A maintenance assistant has temporary access to machine records. An operator should be able to revoke that access while an independent quality control application keeps checking parts.
+**17–18 December 2026** · Internal experiments on virtualized Ubuntu ARM64
 
-This is a proposed use case. The internal tests below examine access decisions, continuity and recovery under controlled conditions.
+Each of the 4,000 cells requested one read per second. Across three ten-second runs, **120,000 out of 120,000 reads were acknowledged on time**. At the end of each run, the test harness verified cleanup for all 4,000 instances individually.
+
+The key moment came in **round six**. While the reads continued, the harness revoked access for a test cell, verified that it had stopped and started its replacement. An independent cell continued working. Even in the longest round, the last of the 4,000 acknowledgments arrived **88.3 ms before the deadline**.
+
+![Time to confirm all 4,000 reads in each round. All 30 rounds finished within one second. Round six of run two took the longest at 911.7 ms.](docs/figures/4000-en.svg)
+
+[View all 30 round times (CSV, in ms)](docs/results/4000-rounds.csv)
 
 ## Results
+
+The workload used lightweight Rust cells. The virtual machine had 10 vCPUs and 6,908 MiB of RAM. The entire test group shared a CPU quota equivalent to two cores. The first two runs used the same source version. The third evaluated a change to how the replacement cell starts.
+
+| Measurement | Run 1 | Run 2 | Run 3 |
+| --- | ---: | ---: | ---: |
+| Reads acknowledged on time | 40,000 / 40,000 | 40,000 / 40,000 | 40,000 / 40,000 |
+| p99 from service start to acknowledgment | 0.946 ms | 1.043 ms | 1.078 ms |
+| p99 from round start to acknowledgment | 808.4 ms | 842.5 ms | 841.9 ms |
+| Memory of all 4,000 cells before round one, summed PSS | 477.7 MiB | 463.8 MiB | 453.7 MiB |
+| Peak memory of the entire group | 1,244.4 MiB | 1,228.6 MiB | 1,221.4 MiB |
+| Time to start all 4,000 cells | 54.9 s | 52.9 s | 52.9 s |
+
+The p99 is the time within which 99% of reads were acknowledged. Measuring from the start of each round includes time spent waiting for service. Proportional set size (PSS) divides shared memory pages among the processes using them. Startup and cleanup took place outside the ten-second measurement windows.
+
+### Continuity during revocation
+
+Attempts to reuse the old permissions were denied as expected in all three runs. The independent cell completed **64 monitoring reads** in each run. These are counted separately from the 120,000 workload reads. The cell skipped one 10 ms slot in run two.
+
+<details>
+<summary><strong>Revocation timing, monitoring intervals and verification method</strong></summary>
+
+| Round six measurement | Run 1 | Run 2 | Run 3 |
+| --- | ---: | ---: | ---: |
+| Time for the revocation call to return | 6.022 ms | 7.917 ms | 6.996 ms |
+| Time from request to durable confirmation | 12.527 ms | 13.059 ms | 22.834 ms |
+| Longest gap between independent acknowledgments | 16.389 ms | 20.459 ms | 14.622 ms |
+| Skipped 10 ms monitoring slots | 0 | 1 | 0 |
+
+Run three kept every slot, but durable confirmation took longer. That measurement includes an independent reread after the revocation call returns. Both sources of variation warrant further investigation.
+
+A results reader error interrupted reporting after the third run had finished. Reprocessing a verified copy of the archive recovered the measurements with the same acceptance checks.
+
+</details>
+
+### What made this milestone possible
+
+At the same load with **200 cells**, the lightweight clients’ combined memory footprint went from **969.16 MiB in Python to 26.58 MiB in Rust** (97.26% lower PSS). Startup time fell from 5.83 to 1.41 seconds. This comparison covers the test clients. The savings for a complete AI application remain unknown.
+
+Two intermediate runs with **2,000 cells** each delivered 20,000 reads on time. At 4,000 cells, early attempts stopped in the first round. After improvements to permission processing, the prototype completed all ten rounds.
+
+### Why this matters for industrial AI
+
+Imagine a maintenance assistant with temporary access to machine records. If an operator withdraws that access, an independent quality control application should be able to keep checking parts. Nexus aims to make that behavior straightforward to build into applications from the start.
+
+The experiments exercise access, revocation and recovery with lightweight clients. Running AI models and controlling a production line require separate evaluation.
+
+## Earlier experiments
+
+<details>
+<summary><strong>Four five-minute runs and recovery checks</strong> · 13 December 2026</summary>
 
 **200 cells · 240,000 verified reads within deadline · 4 runs of 5 minutes**
 
@@ -32,7 +88,7 @@ Internal measurements from 13 December 2026 on virtualized Ubuntu ARM64. Each ru
 
 The second latency includes the time spent waiting for service. This explains why the time a client waits can be much longer than the time spent serving its request.
 
-### Access, continuity and recovery
+#### Access, continuity and recovery
 
 The internal R2 regression suite passed **6 of 6 tests**.
 
@@ -43,6 +99,8 @@ The internal R2 regression suite passed **6 of 6 tests**.
 | Continuity | Independent activity continued in the targeted scenarios. |
 | VM power loss | Both interruption scenarios passed. Recovery took 171–233 ms after the VM had booted. |
 | Normal shutdown | The final cleanup check passed on the fourth run. |
+
+</details>
 
 <details>
 <summary><strong>Continuity under different CPU quotas</strong> · 200 cells</summary>
@@ -91,7 +149,7 @@ Client-side latency includes waiting. The IPC and client figures use different t
 
 ## Scope and next steps
 
-These results come from internal experiments. Independent review, endurance testing, higher loads and additional interruption scenarios remain priorities. The prototype carries no certification or general security guarantee.
+The 4,000-cell experiments used a fixed load of 4,000 reads per second for ten seconds. Maximum throughput, sustained performance and reproducibility on other hardware remain open questions. The prototype is still under development and carries no security certification.
 
 The [public white paper](docs/WHITE_PAPER_EN.md) describes the design principles, potential applications and limits of the evidence. Implementation details remain confidential.
 
