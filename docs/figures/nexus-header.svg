@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 238" width="1080" height="238" role="img" aria-labelledby="name motto">
+  <title id="name">Nexus Secure Core</title>
+  <desc id="motto">SwissAI-Labs. Designed to resist. Engineered to survive.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.3">
+      <stop stop-color="#0d1824"/>
+      <stop offset="1" stop-color="#112c39"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#207074" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#15545d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.15" fill="#7ae1d4" opacity=".2"/>
+    </pattern>
+    <clipPath id="bounds"><rect width="1080" height="238" rx="19"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1080" height="238" fill="url(#bg)"/>
+    <circle cx="896" cy="119" r="246" fill="url(#aura)"/>
+    <path d="M686 0H1080V238H686Z" fill="url(#grid)"/>
+    <g transform="translate(896 119)" stroke="#70d3c7" fill="none">
+      <path d="M0-191 165-95.5V95.5L0 191-165 95.5V-95.5Z" opacity=".18"/>
+      <path d="M0-134 116-67V67L0 134-116 67V-67Z" opacity=".46"/>
+      <path d="M0-91 79-45.5V45.5L0 91-79 45.5V-45.5Z" fill="#102633" stroke-width="1.7"/>
+      <path d="M-165-95.5-79-45.5M79-45.5 165-95.5M-165 95.5-79 45.5M79 45.5 165 95.5M0-91V-124M0 91V124" opacity=".6"/>
+      <g fill="#83e1cf" stroke="none">
+        <circle cx="-116" cy="-67" r="4.4"/><circle cx="116" cy="67" r="4.4"/>
+        <circle cx="116" cy="-67" r="3"/><circle cx="-116" cy="67" r="3"/>
+      </g>
+    </g>
+    <!-- Existing Nexus mark, in the coordinates of nexus-logo.svg. -->
+    <g transform="translate(818 39) scale(4)">
+      <g transform="translate(8 8)"><path fill="#73D4C5" d="M9,0 L23,8 L23,19 L15,24 L8,20 L8,12 L13,15 L13,18 L18,15 L18,10 L5,3 Z"/><path fill="#63CABB" d="M0,7 L5,4 L16,10 L16,16 L5,10 L5,22 L0,19 Z"/><path fill="#98E1D6" d="M9,0 L23,8 L18,10 L5,3 Z"/></g>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <g transform="translate(48 39)">
+        <rect width="24" height="24" fill="#e33445" rx="4"/>
+        <path fill="#fff" d="M9.5 4.5h5v5h5v5h-5v5h-5v-5h-5v-5h5Z"/>
+      </g>
+      <text x="85" y="59" font-size="21" font-weight="700" fill="#8dded2" letter-spacing="2.4">SwissAI-Labs</text>
+      <text x="45" y="137" font-size="67" font-weight="700" fill="#f5f9fc" letter-spacing="-2.1">Nexus Secure Core</text>
+      <text x="48" y="192" font-size="28" fill="#c0d4df">Designed to resist. Engineered to survive.</text>
+    </g>
+  </g>
+</svg>
