@@ -11,6 +11,33 @@
 
 **Nexus Secure Core** est un projet de recherche suisse. Son ambition est d’intégrer la sécurité dès la conception des applications. Chaque composant s’exécute dans une *cellule* avec ses propres droits. Si une cellule est compromise, l’objectif est de contenir l’incident pendant que les fonctions indépendantes continuent de travailler.
 
+## 🎉 Un nouveau cap — 12 500 cellules Rust simultanées
+
+**18 décembre 2026** · Essais internes sur Ubuntu ARM64 virtualisé
+
+Nexus a franchi le cap des 12 500 cellules, soit plus de trois fois le palier précédent de 4 000 cellules. Sur deux passages comparables de dix secondes, **250 000 lectures sur 250 000 ont été confirmées dans les délais**, avec zéro lecture manquée, zéro créneau de contrôle sauté par la cellule indépendante et un nettoyage vérifié de toutes les instances de charge.
+
+La VM dispose de 10 vCPU et de 6 908 Mio de RAM. Les deux passages utilisent huit workers et un quota CPU équivalent à neuf cœurs. Chaque cellule demande une lecture par seconde.
+
+| Indicateur | Référence B4 | Confinement renforcé S1 |
+| --- | ---: | ---: |
+| Lectures confirmées dans les délais | 125 000 / 125 000 | 125 000 / 125 000 |
+| Lectures par seconde | 12 500 | 12 500 |
+| p99 du début du service à la confirmation | 1,012 ms | 1,197 ms |
+| p99 du début du tour à la confirmation | 713,997 ms | 841,528 ms |
+| Appel de révocation | 12,634 ms | 9,541 ms |
+| Confirmation durable depuis la demande de révocation | 21,931 ms | 15,068 ms |
+| Créneaux de 10 ms sautés par la cellule indépendante | 0 | 0 |
+| Reprise de la cellule de remplacement A2 | 29,926 ms | 43,485 ms |
+| CPU moyen pendant le traitement actif | 6,85 cœurs | 6,86 cœurs |
+| Pic mémoire du groupe | 3 157,1 Mio | 3 166,6 Mio |
+| PSS cumulée des cellules de charge | 1 474,4 Mio | 1 482,4 Mio |
+| Instances nettoyées | 12 500 / 12 500 | 12 500 / 12 500 |
+
+La version renforcée a réussi **103 contrôles ciblés de non-régression sur 103** (57 sous Windows et 46 sous Linux), ainsi que le passage en charge. La confirmation durable est 31,3 % plus rapide dans cette comparaison, tandis que la reprise de la cellule de remplacement et la latence en fin de distribution augmentent. Le pic mémoire du groupe progresse de 0,3 %. Toutes les lectures respectent encore l’échéance d’une seconde, sans bridage du quota CPU ni événement de manque de mémoire observé.
+
+S1 renforce les composants de confinement Linux. Les tests individuels des nouvelles restrictions d’appels système, la reproductibilité des délais, la tenue dans la durée et la qualification de sécurité restent à approfondir. Ces mesures internes portent sur un prototype soumis à une charge synthétique fixe.
+
 ## 🎉 Le cap des 4 000 cellules simultanées est franchi
 
 **17 et 18 décembre 2026** · Essais internes sur Ubuntu ARM64 virtualisé
@@ -149,7 +176,7 @@ La latence côté client inclut l’attente. Les mesures IPC et client couvrent 
 
 ## Portée et perspectives
 
-Les essais à 4 000 cellules ont porté sur une charge imposée de 4 000 lectures par seconde pendant dix secondes. Le débit maximal, la tenue dans la durée et la reproductibilité sur d’autres machines restent à établir. Le prototype reste au stade de la recherche et ne bénéficie d’aucune certification de sécurité.
+Les derniers essais à 12 500 cellules ont porté sur une charge imposée de 12 500 lectures par seconde pendant dix secondes. Le débit maximal, la tenue dans la durée et la reproductibilité sur d’autres machines restent à établir. Le prototype reste au stade de la recherche et ne bénéficie d’aucune certification de sécurité.
 
 Le [livre blanc public](docs/WHITE_PAPER_FR.md) présente les principes de conception, les applications envisagées et les limites des résultats. Les détails d’implémentation restent confidentiels.
 
