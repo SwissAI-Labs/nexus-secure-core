@@ -1,4 +1,6 @@
-![Nexus Secure Core — Application security and resilience](docs/figures/nexus-en.svg)
+<h1 align="center">
+  <img src="docs/figures/nexus-header.svg" width="100%" alt="Nexus Secure Core — Designed to resist. Engineered to survive." />
+</h1>
 
 **Research prototype V0 · Developed in Switzerland by Amador Perez · SwissAI-Labs**
 
