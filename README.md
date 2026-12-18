@@ -11,6 +11,33 @@
 
 **Nexus Secure Core** is a Swiss research project that puts security at the heart of application design. Each component runs in a *cell* with its own permissions. If one cell is compromised, the goal is to contain the incident while independent functions keep working.
 
+## 🎉 A new milestone — 12,500 concurrent Rust cells
+
+**18 December 2026** · Internal experiments on virtualized Ubuntu ARM64
+
+Nexus has now passed the 12,500-cell mark, more than three times the previous 4,000-cell milestone. Two comparable ten-second runs delivered **250,000 out of 250,000 scheduled reads on time**, with no missed reads, no skipped monitoring slots for the independent cell and verified cleanup of every workload instance.
+
+The VM used 10 vCPUs and 6,908 MiB of RAM. Both runs used eight workers and a CPU quota equivalent to nine cores. Each cell requested one read per second.
+
+| Measurement | Reference B4 | Hardened confinement S1 |
+| --- | ---: | ---: |
+| Reads acknowledged on time | 125,000 / 125,000 | 125,000 / 125,000 |
+| Reads per second | 12,500 | 12,500 |
+| p99 from service start to acknowledgment | 1.012 ms | 1.197 ms |
+| p99 from round start to acknowledgment | 713.997 ms | 841.528 ms |
+| Revocation call | 12.634 ms | 9.541 ms |
+| Durable confirmation from revocation request | 21.931 ms | 15.068 ms |
+| Independent cell's skipped 10 ms slots | 0 | 0 |
+| Replacement A2 recovery | 29.926 ms | 43.485 ms |
+| Average CPU during active processing | 6.85 cores | 6.86 cores |
+| Peak group memory | 3,157.1 MiB | 3,166.6 MiB |
+| Combined workload cell PSS | 1,474.4 MiB | 1,482.4 MiB |
+| Instances cleaned up | 12,500 / 12,500 | 12,500 / 12,500 |
+
+The hardened version completed **103 of 103 targeted regression checks** (57 on Windows and 46 on Linux) and the load run. Durable confirmation was 31.3% faster in this comparison, while replacement recovery and tail latency increased. Peak group memory rose by 0.3%. All scheduled reads still met the one-second deadline, with no CPU quota throttling or out-of-memory events recorded.
+
+S1 strengthens the Linux confinement components. Individual tests for the new syscall restrictions, repeatability of timing results, sustained operation and broader security qualification remain to be completed. These are internal prototype measurements under a fixed synthetic workload.
+
 ## 🎉 Nexus reaches 4,000 concurrent cells
 
 **17–18 December 2026** · Internal experiments on virtualized Ubuntu ARM64
@@ -149,7 +176,7 @@ Client-side latency includes waiting. The IPC and client figures use different t
 
 ## Scope and next steps
 
-The 4,000-cell experiments used a fixed load of 4,000 reads per second for ten seconds. Maximum throughput, sustained performance and reproducibility on other hardware remain open questions. The prototype is still under development and carries no security certification.
+The latest 12,500-cell experiments used a fixed load of 12,500 reads per second for ten seconds. Maximum throughput, sustained performance and reproducibility on other hardware remain open questions. The prototype is still under development and carries no security certification.
 
 The [public white paper](docs/WHITE_PAPER_EN.md) describes the design principles, potential applications and limits of the evidence. Implementation details remain confidential.
 
