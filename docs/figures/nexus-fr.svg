@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="264" viewBox="0 0 1080 264" role="img" aria-labelledby="title description" xml:lang="fr">
+  <title id="title">Nexus Secure Core</title>
+  <desc id="description">Projet suisse de recherche en sécurité et résilience des applications.</desc>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect width="1080" height="264" fill="#151719"/>
+    <rect x="44" y="40" width="16" height="16" fill="#d92330"/>
+    <text x="74" y="55" font-size="19" font-weight="bold" letter-spacing="2" fill="#fff">SwissAI-Labs</text>
+    <text x="40" y="148" font-weight="bold" font-size="74" letter-spacing="-3" fill="#fff">Nexus Secure Core</text>
+    <text x="44" y="205" font-size="28" fill="#e0e2e3">Sécurité et résilience des applications</text>
+    <rect x="820" y="28" width="35" height="35" fill="#818689"/>
+    <rect x="863" y="28" width="35" height="35" fill="#42464a"/>
+    <rect x="906" y="28" width="35" height="35" fill="#42464a"/>
+    <rect x="949" y="28" width="35" height="35" fill="#42464a"/>
+    <rect x="820" y="71" width="35" height="35" fill="#42464a"/>
+    <rect x="863" y="71" width="35" height="35" fill="#42464a"/>
+    <rect x="906" y="71" width="35" height="35" fill="#42464a"/>
+    <rect x="949" y="71" width="35" height="35" fill="#ffffff"/>
+    <rect x="992" y="71" width="35" height="35" fill="#42464a"/>
+    <rect x="820" y="114" width="35" height="35" fill="#42464a"/>
+    <rect x="863" y="114" width="35" height="35" fill="#42464a"/>
+    <rect x="906" y="114" width="35" height="35" fill="#d92330"/>
+    <rect x="949" y="114" width="35" height="35" fill="#42464a"/>
+    <rect x="992" y="114" width="35" height="35" fill="#42464a"/>
+    <rect x="820" y="157" width="35" height="35" fill="#42464a"/>
+    <rect x="863" y="157" width="35" height="35" fill="#ffffff"/>
+    <rect x="906" y="157" width="35" height="35" fill="#42464a"/>
+    <rect x="949" y="157" width="35" height="35" fill="#42464a"/>
+    <rect x="992" y="157" width="35" height="35" fill="#42464a"/>
+    <rect x="863" y="200" width="35" height="35" fill="#42464a"/>
+    <rect x="906" y="200" width="35" height="35" fill="#42464a"/>
+    <rect x="949" y="200" width="35" height="35" fill="#42464a"/>
+    <rect x="992" y="200" width="35" height="35" fill="#818689"/>
+  </g>
+</svg>
